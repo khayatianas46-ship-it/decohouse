@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DecoHouse | Accueil</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="logo">DecoHouse</div>
+
+      <nav class="navlinks">
+        <a href="index.html" class="active">Accueil</a>
+        <a href="produits.html">Produits</a>
+        <a href="paiement.html">Paiement</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Bienvenue sur <span class="green">DecoHouse</span></h1>
+
+          <p class="hero-subtitle">
+            Décorez votre maison avec nos articles — simples et modernes.
+          </p>
+
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="produits.html"
+              >Voir nos produits</a
+            >
+            <a class="btn btn-secondary" href="#features">En savoir plus</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=60"
+            alt="Décoration intérieure"
+          />
+        </div>
+      </section>
+      <section id="features" class="features">
+        <h2>Pourquoi choisir DecoHouse ?</h2>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Design moderne</h3>
+            <p>Produits élégants pour sublimer votre intérieur.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Prix compétitifs</h3>
+            <p>Des tarifs avantageux pour tous.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Livraison rapide</h3>
+            <p>Recevez vos articles rapidement, chez vous.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Service client</h3>
+            <p>On répond à vos questions quand vous voulez.</p>
+          </div>
+        </div>
+      </section>
+      <section class="featured-products">
+        <h2>Produits en vedette</h2>
+
+        <div class="featured-grid" id="featuredProducts">
+          <p style="text-align: center; color: #999; grid-column: 1/-1">
+            Chargement des produits...
+          </p>
+        </div>
+
+        <div class="featured-cta">
+          <a class="btn btn-primary" href="produits.html">
+            Voir tous les produits →
+          </a>
+        </div>
+      </section>
+      <section class="newsletter">
+        <h2>Restez informé</h2>
+        <p>Inscrivez-vous à notre newsletter pour recevoir nos offres.</p>
+
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" required placeholder="Votre email" />
+          <button class="btn btn-primary" type="submit">S'inscrire</button>
+        </form>
+      </section>
+    </main>
+    <div id="cartPanel" class="cart-panel">
+      <div class="cart-header">
+        <h3>Mon panier</h3>
+        <button id="closeCart" class="close-btn">✕</button>
+      </div>
+
+      <ul id="cartItems" class="cart-items"></ul>
+
+      <div class="cart-footer">
+        <p id="cartTotal">Total : 0 DT</p>
+        <button id="clearCart" class="btn btn-danger">Vider le panier</button>
+        <a id="checkoutBtn" class="btn btn-primary" href="paiement.html"
+          >Passer commande</a
+        >
+      </div>
+    </div>
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>À propos</h4>
+          <p>DecoHouse : décoration intérieure de qualité.</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p>
+            Email : <a href="mailto:DecoHouse@gmail.com">DecoHouse@gmail.com</a>
+          </p>
+          <p>Tél : <a href="tel:+21626600394">+216 26 600 394</a></p>
+          <p>Adresse : 4 Rue Des Girofles, 8000 Nabeul</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Suivez-nous</h4>
+          <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">Twitter</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 DecoHouse — Tous droits réservés</p>
+      </div>
+    </footer>
+
+    <script src="index.js"></script>
+  </body>
+</html>

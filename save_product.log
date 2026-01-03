@@ -1,0 +1,45 @@
+
+==================================================
+2025-12-13 18:57:11 - New request
+POST data: []
+
+==================================================
+2025-12-13 18:58:19 - New request
+POST data: []
+
+==================================================
+2025-12-13 18:58:45 - New request
+POST data: []
+
+==================================================
+2025-12-13 18:59:00 - New request
+POST data: []
+
+==================================================
+2025-12-13 18:59:26 - New request
+POST data: {"title":"d","category":"\u00c9clairage","price":"5","stock":"5","desc":"4","img":"https:\/\/test"}
+Execute result: true
+Last insert ID: 3
+SUCCESS - Product inserted with ID: 3
+
+==================================================
+2025-12-13 19:56:38 - New request
+POST data: {"id":"1","title":"tests","category":"Mobilier","price":"15","stock":"1","desc":"test","img":"https:\/\/test"}
+Execute UPDATE result: true
+
+==================================================
+2025-12-13 20:21:26 - New request
+POST data: {"id":"10","title":"Abstract Wall Art","category":"D\u00e9coration","price":"89","stock":"14","desc":"Abstract canvas wall art for modern interiors","img":"https:\/\/m.media-amazon.com\/images\/I\/81JEaar5UkL.jpg"}
+Execute UPDATE result: true
+
+==================================================
+2025-12-13 22:51:43 - New request
+POST data: {"id":"","title":"Decoration pot","category":"D\u00e9coration","price":"15","stock":"20","desc":"Cute decoration pots","img":"https:\/\/i.pinimg.com\/736x\/ed\/55\/9e\/ed559e817747b8c09680a931bf8c342a.jpg"}
+Execute INSERT result: true
+Last insert ID: 20
+SUCCESS - Product inserted with ID: 20
+
+==================================================
+2025-12-13 22:52:03 - New request
+POST data: {"id":"20","title":"Decoration pot","category":"D\u00e9coration","price":"15","stock":"20","desc":"Cute decoration pots with animal drawing","img":"https:\/\/i.pinimg.com\/736x\/ed\/55\/9e\/ed559e817747b8c09680a931bf8c342a.jpg"}
+Execute UPDATE result: true

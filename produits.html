@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Produits - DecoHouse | Décoration d'intérieur</title>
+    <link rel="stylesheet" href="produits-style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo">DecoHouse</div>
+      <nav class="navlinks">
+        <a href="index.html">Accueil</a>
+        <a href="produits.html" class="active">Produits</a>
+        <a href="paiement.html">Paiement</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="cart-icon">
+        <span id="cartCount" class="cart-badge">0</span>
+        <button id="openCart" class="btn-cart">
+          <img src="icone-de-panier-vert.png" width="24" height="24" />
+        </button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- Page Header -->
+      <section class="page-header">
+        <h1>Nos Produits Décoratifs</h1>
+        <p>
+          Découvrez notre large sélection d'articles pour embellir votre maison
+        </p>
+      </section>
+
+      <!-- Sidebar Filters -->
+      <div class="products-wrapper">
+        <aside class="sidebar-filters">
+          <h3>Filtres</h3>
+
+          <!-- Search -->
+          <div class="filter-group">
+            <label for="searchInput">Rechercher</label>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Nom du produit..."
+              class="filter-input"
+            />
+          </div>
+
+          <!-- Category Filter -->
+          <div class="filter-group">
+            <label for="categoryFilter">Catégorie</label>
+            <select id="categoryFilter" class="filter-select">
+              <option value="all">✓ Toutes catégories</option>
+              <option value="vase">Vases</option>
+              <option value="textile">Textiles</option>
+              <option value="lumiere">Lampes</option>
+              <option value="bougie">Bougies</option>
+              <option value="deco">Décoration murale</option>
+              <option value="meuble">Meubles</option>
+            </select>
+          </div>
+
+          <!-- Price Range Filter -->
+          <div class="filter-group">
+            <label for="priceRange"
+              >Prix max: <span id="priceValue">2000</span> DT</label
+            >
+            <input
+              id="priceRange"
+              type="range"
+              min="0"
+              max="2000"
+              value="2000"
+              class="filter-range"
+            />
+          </div>
+
+          <!-- Sort -->
+          <div class="filter-group">
+            <label for="sortSelect">Trier par</label>
+            <select id="sortSelect" class="filter-select">
+              <option value="default">Par défaut</option>
+              <option value="price-asc">Prix ↑ Croissant</option>
+              <option value="price-desc">Prix ↓ Décroissant</option>
+              <option value="name-asc">Nom A → Z</option>
+              <option value="newest">Plus récents</option>
+            </select>
+          </div>
+
+          <!-- Clear Filters Button -->
+          <button id="clearFilters" class="btn btn-secondary btn-block">
+            ↻ Réinitialiser filtres
+          </button>
+        </aside>
+
+        <!-- Products Section -->
+        <section class="products-section">
+          <!-- Results Counter -->
+          <div class="results-header">
+            <span id="resultsCount">0 produits</span>
+            <div class="view-toggle">
+              <button id="gridView" class="view-btn active" title="Grille">
+                ⊞
+              </button>
+              <button id="listView" class="view-btn" title="Liste">≡</button>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div id="produitsGrid" class="produits-grid">
+            <!-- Products will be loaded from the server and rendered here -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Cart Panel -->
+      <aside id="cartPanel" class="cart-panel">
+        <div class="cart-header">
+          <h3>🛒 Votre Panier</h3>
+          <button id="closeCart" class="close-btn">✕</button>
+        </div>
+        <ul id="cartItems" class="cart-items"></ul>
+        <div class="cart-footer">
+          <p id="cartTotal">Total : 0 DT</p>
+          <div class="cart-actions">
+            <button id="clearCart" class="btn btn-secondary">
+              Vider panier
+            </button>
+            <a href="paiement.html" id="checkoutBtn" class="btn btn-primary"
+              >💳 Commander</a
+            >
+          </div>
+        </div>
+      </aside>
+
+      <!-- Modal détail produit -->
+      <div id="productModal" class="modal hidden">
+        <div class="modal-content">
+          <button id="modalClose" class="modal-close">✕</button>
+          <div class="modal-grid">
+            <div class="modal-image">
+              <img id="modalImg" src="" alt="" />
+            </div>
+            <div class="modal-info">
+              <h3 id="modalTitle"></h3>
+              <div class="modal-rating">
+                <span id="modalRating">⭐⭐⭐⭐⭐</span>
+                <span id="modalReviews">(0)</span>
+              </div>
+              <p id="modalDesc"></p>
+              <p id="modalPrice" class="modal-price"></p>
+              <p id="modalStock"></p>
+              <div class="modal-actions">
+                <div class="qty-selector">
+                  <button class="qty-btn" id="modalDec">-</button>
+                  <input
+                    id="modalQty"
+                    type="number"
+                    min="1"
+                    value="1"
+                    class="qty-input"
+                  />
+                  <button class="qty-btn" id="modalInc">+</button>
+                </div>
+                <button id="modalAdd" class="btn btn-primary btn-large">
+                  🛒 Ajouter au panier
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p>📧 <a href="mailto:DecoHouse@gmail.com">DecoHouse@gmail.com</a></p>
+          <p>📞 <a href="tel:+21626600394">+216 26 600 394</a></p>
+          <p>📍 4 Rue Des Girofles, 8000 Nabeul</p>
+        </div>
+        <div class="footer-section">
+          <h4>Horaires</h4>
+          <p>Lun-Ven : 9h-18h<br />Sam : 10h-17h<br />Dim : Fermé</p>
+        </div>
+        <div class="footer-section">
+          <h4>Suivez-nous</h4>
+          <div class="social-links">
+            <a href="#">📘 Facebook</a>
+            <a href="#">📷 Instagram</a>
+          </div>
+        </div>
+      </div>
+      <p class="footer-bottom">© 2025 DecoHouse — Tous droits réservés</p>
+    </footer>
+
+    <script src="produits.js"></script>
+  </body>
+</html>

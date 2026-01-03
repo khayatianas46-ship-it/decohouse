@@ -1,0 +1,119 @@
+[
+  {
+    "id": 1,
+    "title": "Vase en céramique",
+    "price": 48,
+    "stock": 7,
+    "category": "vase",
+    "desc": "Vase en céramique artisanal, finition mate. Hauteur 25cm.",
+    "img": "c:\\Users\\Wael Khayati\\Pictures\\61HysdFCpQL._AC_UF1000,1000_QL80_.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Coussin décoratif",
+    "price": 32,
+    "stock": 10,
+    "category": "textile",
+    "desc": "Coussin décoratif en lin, 45x45cm, motif géométrique.",
+    "img": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    "id": 3,
+    "title": "Lampe design moderne",
+    "price": 65,
+    "stock": 5,
+    "category": "lumiere",
+    "desc": "Lampe moderne en métal et bois, éclairage LED chaleureux.",
+    "img": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    "id": 4,
+    "title": "Bougie parfumée",
+    "price": 40,
+    "stock": 8,
+    "category": "bougie",
+    "desc": "Bougie parfumée artisanale (vanille & bois), durée 40h.",
+    "img": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    "id": 5,
+    "title": "Poster",
+    "price": 55,
+    "stock": 6,
+    "category": "deco",
+    "desc": "Poster imprimé sur toile, dimensions 60x40cm.",
+    "img": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    "id": 6,
+    "title": "Panier",
+    "price": 40,
+    "stock": 8,
+    "category": "textile",
+    "desc": "Panier à Linge Rond 45×36 cm Tressé en Corde.",
+    "img": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    "id": 7,
+    "title": "Set de 3 Porte Bougie",
+    "price": 40,
+    "stock": 8,
+    "category": "bougie",
+    "desc": "Set de 3 Porte Bougie",
+    "img": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    "id": 8,
+    "title": "Poster (grand)",
+    "price": 160,
+    "stock": 8,
+    "category": "deco",
+    "desc": "Poster dimension L 159 cm x H 280 cm.",
+    "img": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    "id": 9,
+    "title": "Veilleuse chambre à Coucher",
+    "price": 40,
+    "stock": 8,
+    "category": "lumiere",
+    "desc": "Veilleuse chambre à Coucher avec trépied H 54 cm.",
+    "img": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    "id": 10,
+    "title": "Vase Arc",
+    "price": 40,
+    "stock": 8,
+    "category": "vase",
+    "desc": "Vase Arc en céramique de dimension H 15.5 cm / L 23 cm / P 7 cm H 22 cm / L 15 cm / P 6 cm",
+    "img": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    "id": 12,
+    "title": "Rideau Rituality",
+    "price": 149,
+    "stock": 8,
+    "category": "textile",
+    "desc": "Rideau Rituality En Macramé de dimension 140X260CM Atmosphera.",
+    "img": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    "id": 12,
+    "title": "Canapé d'angle",
+    "price": 1500,
+    "stock": 8,
+    "category": "meuble",
+    "desc": "Canapé d'angle de dimension 280x160CM Mattia Couleur:Beige.",
+    "img": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    "id": 13,
+    "title": "Canapé 3+2 places ROLA",
+    "price": 1500,
+    "stock": 8,
+    "category": "meuble",
+    "desc": "Canapé 3+2 places ROLA dimensions : 3 Places (200 cm) + 2 Places (160 cm) Couleur : Bleu",
+    "img": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=60"
+  }
+]

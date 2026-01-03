@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Paiement - DecoHouse</title>
+    <link rel="stylesheet" href="paiement-style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">DecoHouse</div>
+      <nav class="navlinks">
+        <a href="index.html">Accueil</a>
+        <a href="produits.html">Produits</a>
+        <a href="paiement.html" class="active">Paiement</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </header>
+    <main
+      class="main"
+      style="max-width: 900px; margin: 36px auto; padding: 0 16px"
+    >
+      <section class="checkout-header">
+        <h2>Paiement sécurisé</h2>
+        <p>
+          Complétez vos informations. Ceci est une simulation — aucune donnée
+          n'est envoyée.
+        </p>
+      </section>
+
+      <section class="checkout-grid">
+        <form
+          id="paiementForm"
+          class="paiement-form"
+          method="post"
+          action="/save_order.php"
+        >
+          <h3>Informations client</h3>
+
+          <label for="clientName">Nom complet</label>
+          <input type="text" id="clientName" required />
+
+          <label for="clientEmail">Email</label>
+          <input type="email" id="clientEmail" required />
+
+          <label for="clientAddress">Adresse</label>
+          <textarea id="clientAddress" rows="3" required></textarea>
+
+          <h3>Détails de paiement</h3>
+
+          <label for="cardNumber">Numéro de carte</label>
+          <input
+            type="text"
+            id="cardNumber"
+            maxlength="19"
+            placeholder="4242 4242 4242 4242"
+            required
+          />
+
+          <div class="two-cols">
+            <div>
+              <label for="cardExp">Expiration (MM/AA)</label>
+              <input type="text" id="cardExp" placeholder="08/25" required />
+            </div>
+            <div>
+              <label for="cardCvc">CVC</label>
+              <input
+                type="text"
+                id="cardCvc"
+                maxlength="4"
+                placeholder="123"
+                required
+              />
+            </div>
+          </div>
+
+          <p id="orderSummary">
+            Total à payer : <strong id="orderTotal">0.00</strong> DT
+          </p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              Payer maintenant
+            </button>
+            <a class="btn btn-secondary" href="produits.html">Retour</a>
+          </div>
+
+          <p id="paymentMessage" class="muted"></p>
+        </form>
+
+        <aside class="order-review">
+          <h3>Récapitulatif de la commande</h3>
+          <div id="orderItems" class="order-items">
+            <p class="muted">Aucun article dans le panier.</p>
+          </div>
+          <div class="order-total">
+            <div>Sous-total:</div>
+            <div id="subtotal">0.00 DT</div>
+          </div>
+          <div class="order-total">
+            <div>Livraison:</div>
+            <div id="shipping">0.00 DT</div>
+          </div>
+          <div class="order-total order-total--bold">
+            <div>Total:</div>
+            <div id="grandTotal">0.00 DT</div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p><a href="mailto:DecoHouse@gmail.com">DecoHouse@gmail.com</a></p>
+          <p><a href="tel:+21626600394">+216 26 600 394</a></p>
+          <p>4 Rue Des Girofles, 8000 Nabeul</p>
+        </div>
+        <div class="footer-section">
+          <h4>Horaires</h4>
+          <p>Lun-Ven : 9h-18h<br />Sam : 10h-17h<br />Dim : Fermé</p>
+        </div>
+        <div class="footer-section">
+          <h4>Suivez-nous</h4>
+          <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <p class="footer-bottom">© 2025 DecoHouse — Tous droits réservés</p>
+    </footer>
+
+    <script src="paiement.js"></script>
+  </body>
+</html>

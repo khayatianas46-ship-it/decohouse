@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Panel - DecoHouse</title>
+    <link rel="stylesheet" href="admin-style.css" />
+  </head>
+  <body>
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal-overlay">
+      <div class="modal-box">
+        <h2>Accès Admin</h2>
+        <p class="modal-subtitle">Entrez le code d'accès administrateur</p>
+        <form id="adminLoginForm" class="admin-login-form">
+          <input
+            type="password"
+            id="adminCode"
+            placeholder="Code d'accès"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Accéder</button>
+        </form>
+      </div>
+    </div>
+    <div id="adminDashboard" class="hidden">
+      <header class="navbar">
+        <div class="logo">DecoHouse Admin</div>
+        <nav class="navlinks">
+          <a href="index.html">Accueil</a>
+          <a href="produits.html">Produits</a>
+          <a href="paiement.html">Paiement</a>
+          <a href="admin.html" class="active">Admin</a>
+          <button id="logoutAdminBtn" class="btn btn-danger">
+            Déconnexion
+          </button>
+        </nav>
+      </header>
+
+      <main class="main-container">
+        <section class="page-header">
+          <h1>Tableau de Bord Admin</h1>
+          <p>Gérez les produits, commandes et utilisateurs</p>
+        </section>
+
+        <section class="admin-stats">
+          <div class="stat-card">
+            <div class="stat-icon"></div>
+            <div class="stat-content">
+              <div class="stat-number" id="totalProducts">0</div>
+              <div class="stat-label">Produits</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"></div>
+            <div class="stat-content">
+              <div class="stat-number" id="totalOrders">0</div>
+              <div class="stat-label">Commandes</div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon"></div>
+            <div class="stat-content">
+              <div class="stat-number" id="totalRevenue">0 DT</div>
+              <div class="stat-label">Revenu Total</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="tabs-navigation">
+          <button class="tab-btn active" data-tab="products">Produits</button>
+          <button class="tab-btn" data-tab="orders">Commandes</button>
+        </div>
+
+        <!-- Products Section -->
+        <section id="products-tab" class="admin-section active-tab">
+          <div class="section-header">
+            <h2>Gestion des Produits</h2>
+          </div>
+
+          <div class="form-card">
+            <h3>Ajouter/Modifier Produit</h3>
+            <form
+              id="produitsForm"
+              class="admin-form"
+              method="post"
+              action="/save_product.php"
+            >
+              <input type="hidden" name="id" id="pId" />
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pName">Nom du produit</label>
+                  <input
+                    type="text"
+                    id="pName"
+                    name="title"
+                    placeholder="Ex: Lampe Moderne"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="pCategory">Catégorie</label>
+                  <select id="pCategory" name="category" required>
+                    <option value="">Sélectionner</option>
+                    <option value="Éclairage">Éclairage</option>
+                    <option value="Mobilier">Mobilier</option>
+                    <option value="Décoration">Décoration</option>
+                    <option value="Textiles">Textiles</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pPrice">Prix (DT)</label>
+                  <input
+                    type="number"
+                    id="pPrice"
+                    name="price"
+                    placeholder="150"
+                    step="0.01"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="pStock">Stock</label>
+                  <input
+                    type="number"
+                    id="pStock"
+                    name="stock"
+                    placeholder="10"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="pDesc">Description</label>
+                <textarea
+                  id="pDesc"
+                  name="desc"
+                  placeholder="Description du produit..."
+                  rows="3"
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="pImage">URL Image</label>
+                <input
+                  type="url"
+                  id="pImage"
+                  name="img"
+                  placeholder="https://..."
+                  required
+                />
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="addProd">
+                  Ajouter Produit
+                </button>
+                <button type="button" class="btn btn-secondary" id="resetForm">
+                  Réinitialiser
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="table-card">
+            <h3>Liste des Produits</h3>
+            <div class="table-responsive">
+              <table id="adminProducts">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Catégorie</th>
+                    <th>Prix</th>
+                    <th>Stock</th>
+                    <th>Image</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p class="empty-state" id="emptyProducts">
+                Aucun produit. Ajoutez-en un!
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="orders-tab" class="admin-section">
+          <div class="section-header">
+            <h2>Gestion des Commandes</h2>
+          </div>
+
+          <div class="table-card">
+            <div class="table-responsive">
+              <table id="adminOrders">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Client</th>
+                    <th>Date</th>
+                    <th>Montant</th>
+                    <th>Items</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <template id="orderRowTemplate">
+                <tr>
+                  <td class="order-id">{{id}}</td>
+                  <td class="order-client">{{client}}</td>
+                  <td class="order-date">{{date}}</td>
+                  <td class="order-amount">{{total}} DT</td>
+                  <td class="order-items">{{items}}</td>
+                  <td class="order-status">{{status}}</td>
+                  <td class="order-actions">{{actions}}</td>
+                </tr>
+              </template>
+              <p class="empty-state" id="emptyOrders">
+                Aucune commande pour le moment.
+              </p>
+            </div>
+          </div>
+        </section>
+
+    
+       
+      </main>
+      <footer>
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>DecoHouse Admin</h4>
+            <p>Panel d'administration pour la gestion complète du site</p>
+          </div>
+          <div class="footer-section">
+            <h4>Contact</h4>
+            <p>
+              <a href="mailto:DecoHouse@gmail.com">DecoHouse@gmail.com</a>
+            </p>
+            <p><a href="tel:+21626600394">+216 26 600 394</a></p>
+          </div>
+          <div class="footer-section">
+            <h4>Adresse</h4>
+            <p>4 Rue Des Girofles, 8000 Nabeul</p>
+          </div>
+        </div>
+        <p class="footer-bottom">© 2025 DecoHouse — Panel Admin</p>
+      </footer>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
